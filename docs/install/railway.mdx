@@ -17,6 +17,8 @@ This is the easiest "no terminal on the server" path: Railway runs the Gateway f
 4. Enable **HTTP Proxy** on port `8080`.
 5. Open `https://<your-railway-domain>/openclaw` and connect using the configured shared secret. This template uses `OPENCLAW_GATEWAY_TOKEN` by default; if you replace it with password auth, use that password instead.
 
+If you deploy this repository directly from GitHub instead of the one-click template, Railway will automatically use the root `Dockerfile`. This repo also includes a root `railway.json` with the Dockerfile builder plus a `/healthz` deploy healthcheck for GitHub-based deploys.
+
 ## One-click deploy
 
 <a href="https://railway.com/deploy/clawdbot-railway-template" target="_blank" rel="noreferrer">
@@ -63,6 +65,7 @@ Set these variables on the service:
 - `OPENCLAW_GATEWAY_TOKEN` (required; treat as an admin secret)
 - `OPENCLAW_STATE_DIR=/data/.openclaw` (recommended)
 - `OPENCLAW_WORKSPACE_DIR=/data/workspace` (recommended)
+- `RAILWAY_RUN_UID=0` (recommended when using a Railway Volume because Railway mounts volumes as `root`, while the OpenClaw image runs as the non-root `node` user by default)
 
 ## Connect a channel
 
